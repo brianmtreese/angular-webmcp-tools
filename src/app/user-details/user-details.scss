@@ -1,0 +1,73 @@
+section {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.user-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-end: 1rem;
+}
+
+button {
+  background: hsl(220 18% 10% / 0.35);
+  border: 1px solid hsl(215 18% 32% / 0.7);
+  border-radius: 999px;
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.5rem 0.875rem;
+}
+
+button:hover,
+button.active {
+  background: hsl(215 18% 32% / 0.7);
+}
+
+button:disabled {
+  cursor: default;
+}
+
+h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  margin-block: 0 1rem;
+}
+
+dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+dl > div {
+  background: hsl(220 18% 10% / 0.35);
+  border: 1px solid hsl(215 18% 32% / 0.7);
+  border-radius: 0.5rem;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem;
+}
+
+dt {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+dd {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+@media (min-width: 36rem) {
+  dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,41 @@
+@let currentUser = user();
+@let activeUserKey = selectedUserKey();
+
+<section>
+  <div class="user-switcher" aria-label="Select user">
+    @for (userOption of users; track userOption.key) {
+      <button
+        type="button"
+        [class.active]="userOption.key === activeUserKey"
+        [disabled]="userOption.key === activeUserKey"
+        (click)="selectUser(userOption.key)"
+      >
+        {{ userOption.user.name }}
+      </button>
+    }
+  </div>
+
+  <h2>{{ currentUser.name }}</h2>
+  <dl>
+    <div>
+      <dt>Email</dt>
+      <dd>{{ currentUser.email }}</dd>
+    </div>
+    <div>
+      <dt>Plan</dt>
+      <dd>{{ currentUser.plan }}</dd>
+    </div>
+    <div>
+      <dt>Status</dt>
+      <dd>{{ currentUser.status }}</dd>
+    </div>
+    <div>
+      <dt>Last login</dt>
+      <dd>{{ currentUser.lastLogin }}</dd>
+    </div>
+    <div>
+      <dt>Open tickets</dt>
+      <dd>{{ currentUser.openTickets }}</dd>
+    </div>
+  </dl>
+</section>
